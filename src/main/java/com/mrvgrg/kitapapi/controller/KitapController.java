@@ -1,6 +1,7 @@
 package com.mrvgrg.kitapapi.controller;
 
 import com.mrvgrg.kitapapi.model.Kitap;
+import com.mrvgrg.kitapapi.service.KitapService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -10,6 +11,12 @@ import java.util.List;
 
 @RestController
 public class KitapController {
+    private final KitapService kitapService;
+
+    public KitapController(KitapService kitapService) {
+        this.kitapService = kitapService;
+    }
+
     @GetMapping("/kitaplar")
     public String kitaplariGetir(){
         return ("kitap listesine hosgeldiniz!");
@@ -21,14 +28,13 @@ public class KitapController {
     }
     @GetMapping("/kitap-listesi")
     public List<Kitap> kitapListesiniGetir(){
-        Kitap kitap1 = new Kitap("kurk mantolu madonna","sabahattin ali",150.0);
-        Kitap kitap2 = new Kitap("derin tarih","borsa istanbul",300.0);
-        return List.of(kitap1,kitap2);
+        return kitapService.kitaplariGetir();
+
 
     }
     @PostMapping("/kitaplar")
     public Kitap kitapEkle(@RequestBody Kitap kitap){
-       return kitap;
+       return kitapService.kitapEkle(kitap);
     }
 
 }
